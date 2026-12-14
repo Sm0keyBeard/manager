@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html>
+  <head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(109%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(139%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EH%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#14427b">
+<meta name="description" content="Hello, World! | deployed with HTMLaunch">
+<link rel="canonical" href="https://Sm0keyBeard.github.io/manager/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hello, World!">
+<meta property="og:title" content="Hello, World!">
+<meta property="og:description" content="Hello, World! | deployed with HTMLaunch">
+<meta property="og:url" content="https://Sm0keyBeard.github.io/manager/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FSm0keyBeard.github.io%2Fmanager%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Hello, World!">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hello, World!">
+<meta name="twitter:description" content="Hello, World! | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FSm0keyBeard.github.io%2Fmanager%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Hello, World!">
+
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World!</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alliance Hive Planner (100 Buildings)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #1c281a;
+      color: #f8fafc;
+      touch-action: none;
+    }
+
+    /* Tactical grass grid inspired by strategy territory maps */
+    .hive-grid-bg {
+      background-color: #678d56;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        radial-gradient(circle at 20% 20%, rgba(134, 173, 108, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(63, 94, 49, 0.4), transparent 50%);
+      background-size: var(--square-px, 28px) var(--square-px, 28px), var(--square-px, 28px) var(--square-px, 28px), 100% 100%, 100% 100%;
+    }
+
+    /* Subtle decorative wilderness accents */
+    .tree-tuft {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #86b468, #355429);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* Building 3x3 square footprint */
+    .building-footprint {
+      position: absolute;
+      width: calc(var(--square-px, 28px) * 3);
+      height: calc(var(--square-px, 28px) * 3);
+      border-radius: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
+    }
+
+    .building-footprint::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+      background-size: calc(100% / 3) calc(100% / 3);
+      pointer-events: none;
+    }
+
+    .building-armed {
+      z-index: 40 !important;
+      transform: scale(1.05);
+      box-shadow: 0 0 0 3px #facc15, 0 12px 24px rgba(0, 0, 0, 0.55) !important;
+      animation: pulse-ring 1.3s infinite ease-in-out;
+    }
+
+    .building-selected {
+      z-index: 30;
+      box-shadow: 0 0 0 2.5px #38bdf8, 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .building-swap-target {
+      box-shadow: 0 0 0 3px #4ade80, 0 0 18px rgba(74, 222, 128, 0.75) !important;
+      transform: scale(1.04);
+    }
+
+    @keyframes pulse-ring {
+      0%, 100% {
+        box-shadow: 0 0 0 3px #facc15, 0 10px 20px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.55), 0 14px 26px rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    /* Row label pill aligned horizontally with each row */
+    .row-badge {
+      position: absolute;
+      transform: translateY(-50%);
+      z-index: 35;
+      touch-action: none;
+    }
+
+    .row-badge.dragging-row {
+      opacity: 0.85;
+      transform: translateY(-50%) scale(1.06);
+      z-index: 60;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Custom subtle scrollbars for drawers/modals */
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 9999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="relative w-screen h-screen overflow-hidden flex flex-col">
+    <!-- Top HUD Bar -->
+    <header class="relative z-40 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+      <!-- Left: Title & Coordinates -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 flex items-center justify-center shadow-md shrink-0">
+          <!-- Castle / Hive SVG Icon -->
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 21h18v-2H3v2zm2-4h14V9l-3 2-4-5-4 5-3-2v8zm2-2v-3.5l2.2 1.5L12 9.4l2.8 3.6L17 11.5V15H7z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">Alliance Hive Planner</h1>
+            <span id="buildingCountBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              100 / 100
+            </span>
+          </div>
+          <p id="statusHint" class="text-[11px] text-slate-300 truncate">
+            Pan freely • Double-tap building to drag & swap • Tap to edit
+          </p>
+        </div>
+      </div>
+
+      <!-- Center / Right: Formation & Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Formation Selector -->
+        <div class="flex items-center bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1">
+          <label for="formationSelect" class="text-[11px] font-semibold text-slate-400 mr-1.5 hidden sm:inline">Formation</label>
+          <select id="formationSelect" class="bg-transparent text-xs sm:text-sm font-semibold text-amber-300 focus:outline-none cursor-pointer pr-1">
+            <option value="10x10" class="bg-slate-900 text-white">10×10 Grid (10 Rows)</option>
+            <option value="5x20" class="bg-slate-900 text-white">5×20 Vertical (5 Rows)</option>
+            <option value="20x5" class="bg-slate-900 text-white">20×5 Wide (20 Rows)</option>
+            <option value="l-top-left" class="bg-slate-900 text-white">L-Corner Top-Left</option>
+            <option value="l-top-right" class="bg-slate-900 text-white">L-Corner Top-Right</option>
+            <option value="l-bottom-left" class="bg-slate-900 text-white">L-Corner Bottom-Left</option>
+            <option value="l-bottom-right" class="bg-slate-900 text-white">L-Corner Bottom-Right</option>
+            <option value="cross" class="bg-slate-900 text-white">Cross Hive</option>
+            <option value="heart" class="bg-slate-900 text-white">Heart Hive</option>
+          </select>
+        </div>
+
+        <!-- Add Building Button (for restoring deleted buildings up to 100) -->
+        <button id="addBuildingBtn" title="Add a building (up to 100)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white border border-emerald-400/40 shadow transition flex items-center gap-1">
+          <span>+</span>
+          <span>Building</span>
+        </button>
+
+        <!-- Add Row Box Button -->
+        <button id="addRowBtn" title="Add a new row label & number box" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 active:scale-95 text-white border border-sky-400/40 shadow transition flex items-center gap-1">
+          <span>+</span>
+          <span>Row Box</span>
+        </button>
+
+        <!-- Inspector Toggle -->
+        <button id="togglePanelBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-100 border border-slate-600 shadow transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          <span class="hidden sm:inline">Edit & Rows</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Viewport -->
+    <main id="viewport" class="relative flex-1 w-full h-full overflow-hidden hive-grid-bg cursor-grab active:cursor-grabbing">
+      <!-- Transformed World Container -->
+      <div id="world" class="absolute top-0 left-0 origin-top-left">
+        <!-- Row Markers Container -->
+        <div id="rowLayer"></div>
+        <!-- Buildings Container -->
+        <div id="buildingsLayer"></div>
+      </div>
+
+      <!-- Active Drag / Swap Banner -->
+      <div id="armedBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-2xl border-2 border-amber-200 flex items-center gap-2 pointer-events-none">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+        <span id="armedBannerText">Drag to any grid spot or tap another building to swap!</span>
+      </div>
+
+      <!-- Bottom-Left: Zoom & Center Controls -->
+      <div class="fixed bottom-4 left-3 z-40 flex flex-col gap-2">
+        <div class="flex flex-col bg-slate-950/90 backdrop-blur-md border border-slate-700/80 rounded-2xl overflow-hidden shadow-xl">
+          <button id="zoomInBtn" title="Zoom In" class="w-11 h-11 flex items-center justify-center text-lg font-bold text-white hover:bg-slate-800 active:bg-slate-700 border-b border-slate-800">
+            +
+          </button>
+          <div id="zoomLevelLabel" class="py-1 text-center text-[10px] font-bold text-amber-300 bg-slate-900/90">
+            100%
+          </div>
+          <button id="zoomOutBtn" title="Zoom Out" class="w-11 h-11 flex items-center justify-center text-lg font-bold text-white hover:bg-slate-800 active:bg-slate-700 border-t border-slate-800">
+            −
+          </button>
+        </div>
+        <button id="resetViewBtn" title="Center Hive View" class="w-11 h-11 rounded-2xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-xs font-bold text-sky-300 shadow-xl">
+          Fit
+        </button>
+      </div>
+
+      <!-- Bottom-Right: Row Delete Bin Dropzone -->
+      <div id="rowBinZone" class="fixed bottom-4 right-3 z-40 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-red-950/90 border-2 border-dashed border-red-400/70 backdrop-blur-md flex flex-col items-center justify-center text-red-200 shadow-2xl transition-all duration-150">
+        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-red-400 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Row Bin</span>
+      </div>
+
+      <!-- Slide-Over Inspector & Row Manager Drawer -->
+      <aside id="sideDrawer" class="fixed top-14 right-0 bottom-0 w-full max-w-sm z-50 bg-slate-950/95 backdrop-blur-xl border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Hive Inspector & Rows</h2>
+            <p class="text-[11px] text-slate-400">Customize buildings, row colors & labels</p>
+          </div>
+          <button id="closeDrawerBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center font-bold">
+            ✕
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto thin-scroll p-4 space-y-5">
+          <!-- Selected Building Editor -->
+          <section class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Selected Building</h3>
+              <span id="selectedBuildingTag" class="text-xs font-bold text-slate-400">None</span>
+            </div>
+
+            <div id="noBuildingSelectedMsg" class="text-xs text-slate-400 py-2">
+              Tap any building on the hive map to edit its number, name, color, or remove it.
+            </div>
+
+            <div id="buildingEditorForm" class="hidden space-y-3">
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Number</label>
+                  <input id="bldgNumberInput" type="text" maxlength="6" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white focus:border-amber-400 focus:outline-none" />
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Player / Building Name</label>
+                  <input id="bldgNameInput" type="text" maxlength="24" placeholder="e.g. R5 HiveLead" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1.5">Building Color</label>
+                <div class="flex items-center gap-2 flex-wrap" id="bldgColorSwatches"></div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1 gap-2">
+                <button id="armSelectedBtn" class="flex-1 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+                  Activate Drag / Swap
+                </button>
+                <button id="deleteBuildingBtn" class="py-2 px-3 rounded-xl bg-red-600/20 hover:bg-red-600/40 text-red-300 border border-red-500/40 font-bold text-xs transition">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Row Color Painter -->
+          <section class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Color Entire Row</h3>
+              <span class="text-[11px] text-slate-400">Applies to row buildings</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="colorRowSelect" class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white focus:outline-none"></select>
+              <input id="rowColorPicker" type="color" value="#c2593f" class="w-10 h-8 rounded-lg bg-transparent border border-slate-700 cursor-pointer" />
+              <button id="applyRowColorBtn" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                Paint
+              </button>
+            </div>
+          </section>
+
+          <!-- Row Labels & Numbers Manager -->
+          <section class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Row Boxes (Name & #)</h3>
+              <button id="drawerAddRowBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">
+                + Add Row
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Row boxes align with each row. You can also drag any row box on the map directly into the <span class="text-red-400 font-semibold">Row Bin</span> to delete it.
+            </p>
+            <div id="rowListContainer" class="space-y-2 max-h-64 overflow-y-auto thin-scroll pr-1"></div>
+          </section>
+
+          <!-- Reset / Clear Helper -->
+          <section class="pt-1 pb-4 flex items-center justify-between gap-2">
+            <button id="reapplyFormationBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition">
+              Reset to Formation
+            </button>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Non-intrusive Toast Notification -->
+      <div id="toastBanner" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900/95 border border-slate-700 text-xs font-semibold text-white shadow-2xl pointer-events-none">
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /**
+     * Alliance Hive Planner
+     * - 100 buildings max, each occupying a 3x3 square footprint (9 map squares).
+     * - Pan & Zoom across a large tactical map grid.
+     * - Double-tap a building to arm Drag & Drop; dragging snaps to the 3x3 grid,
+     *   and tapping another building while armed swaps their positions.
+     * - Row boxes align with rows, support custom row number & name, can be added/deleted,
+     *   and can be dragged directly into the Row Bin to delete.
+     * - Supports 10x10, 5x20 (5 rows from top), 20x5, all 4 L-corners, cross, and heart.
+     */
+
+    const MAX_BUILDINGS = 100;
+    const SQUARE_PX = 28; // Base size of 1 map square in world px (each building is 3x3 squares)
+    const BLDG_SQUARES = 3;
+    const BLDG_PX = SQUARE_PX * BLDG_SQUARES; // 84px per building
+
+    const COLOR_PALETTE = [
+      { name: 'Terracotta', hex: '#c2593f' },
+      { name: 'Royal Blue', hex: '#2563eb' },
+      { name: 'Emerald', hex: '#059669' },
+      { name: 'Amber Gold', hex: '#d97706' },
+      { name: 'Rose Pink', hex: '#db2777' },
+      { name: 'Violet', hex: '#7c3aed' },
+      { name: 'Slate Teal', hex: '#0d9488' },
+      { name: 'Crimson', hex: '#dc2626' }
+    ];
+
+    // Application State
+    const state = {
+      formation: '10x10',
+      buildings: [], // { id, num, name, gx, gy, color } where (gx, gy) is top-left square coordinate
+      rows: [],      // { id, rowNum, label, gy, color } where gy is top-left square Y of that row
+      selectedBuildingId: null,
+      armedBuildingId: null, // Active after double-tap for drag or swap
+      pan: { x: 40, y: 40 },
+      zoom: 1,
+      drawerOpen: false
+    };
+
+    // DOM References
+    const viewport = document.getElementById('viewport');
+    const world = document.getElementById('world');
+    const buildingsLayer = document.getElementById('buildingsLayer');
+    const rowLayer = document.getElementById('rowLayer');
+    const formationSelect = document.getElementById('formationSelect');
+    const buildingCountBadge = document.getElementById('buildingCountBadge');
+    const statusHint = document.getElementById('statusHint');
+    const armedBanner = document.getElementById('armedBanner');
+    const armedBannerText = document.getElementById('armedBannerText');
+    const zoomLevelLabel = document.getElementById('zoomLevelLabel');
+    const rowBinZone = document.getElementById('rowBinZone');
+    const sideDrawer = document.getElementById('sideDrawer');
+    const toastBanner = document.getElementById('toastBanner');
+
+    // Inspector DOM
+    const selectedBuildingTag = document.getElementById('selectedBuildingTag');
+    const noBuildingSelectedMsg = document.getElementById('noBuildingSelectedMsg');
+    const buildingEditorForm = document.getElementById('buildingEditorForm');
+    const bldgNumberInput = document.getElementById('bldgNumberInput');
+    const bldgNameInput = document.getElementById('bldgNameInput');
+    const bldgColorSwatches = document.getElementById('bldgColorSwatches');
+    const colorRowSelect = document.getElementById('colorRowSelect');
+    const rowColorPicker = document.getElementById('rowColorPicker');
+    const rowListContainer = document.getElementById('rowListContainer');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Generate 100 grid coordinates (gx, gy) for each requested formation
+    // Note: Each building occupies 3x3 map squares, so adjacent buildings in a row/col step by 3 squares.
+    function generateFormationLayout(type) {
+      const coords = [];
+      const rowMeta = []; // { rowNum, label, gy }
+
+      if (type === '10x10') {
+        for (let r = 0; r < 10; r++) {
+          const gy = 2 + r * 3;
+          rowMeta.push({ rowNum: r + 1, label: `Row ${r + 1}`, gy });
+          for (let c = 0; c < 10; c++) {
+            coords.push({ gx: 5 + c * 3, gy, rowIndex: r });
+          }
+        }
+      } else if (type === '5x20') {
+        // 5x20 vertical formation numbered as rows from the top -> 5 rows (not 20)
+        for (let r = 0; r < 5; r++) {
+          const gy = 2 + r * 3;
+          rowMeta.push({ rowNum: r + 1, label: `Row ${r + 1}`, gy });
+          for (let c = 0; c < 20; c++) {
+            coords.push({ gx: 3 + c * 3, gy, rowIndex: r });
+          }
+        }
+      } else if (type === '20x5') {
+        for (let r = 0; r < 20; r++) {
+          const gy = 2 + r * 3;
+          rowMeta.push({ rowNum: r + 1, label: `Row ${r + 1}`, gy });
+          for (let c = 0; c < 5; c++) {
+            coords.push({ gx: 6 + c * 3, gy, rowIndex: r });
+          }
+        }
+      } else if (type.startsWith('l-')) {
+        // 100 buildings in an L-shape: vertical stem of 14 rows x 4 cols (56) + horizontal arm of 4 rows x 11 cols (44) = 100
+        const stemRows = 14;
+        const stemCols = 4;
+        const armRows = 4;
+        const armCols = 11;
+        const totalRows = stemRows;
+        const totalCols = stemCols + armCols;
+
+        const cells = new Set();
+        for (let r = 0; r < stemRows; r++) {
+          for (let c = 0; c < stemCols; c++) {
+            cells.add(`${r},${c}`);
+          }
+        }
+        for (let r = stemRows - armRows; r < stemRows; r++) {
+          for (let c = stemCols; c < stemCols + armCols; c++) {
+            cells.add(`${r},${c}`);
+          }
+        }
+
+        for (let r = 0; r < totalRows; r++) {
+          const gy = 2 + r * 3;
+          rowMeta.push({ rowNum: r + 1, label: `Row ${r + 1}`, gy });
+          for (let c = 0; c < totalCols; c++) {
+            let rr = r;
+            let cc = c;
+            if (type === 'l-top-right') {
+              cc = totalCols - 1 - c;
+            } else if (type === 'l-bottom-left') {
+              rr = totalRows - 1 - r;
+            } else if (type === 'l-bottom-right') {
+              rr = totalRows - 1 - r;
+              cc = totalCols - 1 - c;
+            }
+            if (cells.has(`${rr},${cc}`) && coords.length < MAX_BUILDINGS) {
+              coords.push({ gx: 5 + c * 3, gy, rowIndex: r });
+            }
+          }
+        }
+      } else if (type === 'cross') {
+        // Plus/Cross pattern picking 100 closest cells around center
+        const gridN = 15;
+        const mid = 7;
+        const candidates = [];
+        for (let r = 0; r < gridN; r++) {
+          for (let c = 0; c < gridN; c++) {
+            const onArm = Math.abs(r - mid) <= 2 || Math.abs(c - mid) <= 2;
+            if (onArm) {
+              const dist = Math.hypot(r - mid, c - mid);
+              candidates.push({ r, c, dist });
+            }
+          }
+        }
+        candidates.sort((a, b) => a.dist - b.dist || a.r - b.r || a.c - b.c);
+        const chosen = new Set(candidates.slice(0, MAX_BUILDINGS).map(item => `${item.r},${item.c}`));
+
+        for (let r = 0; r < gridN; r++) {
+          const gy = 2 + r * 3;
+          rowMeta.push({ rowNum: r + 1, label: `Row ${r + 1}`, gy });
+          for (let c = 0; c < gridN; c++) {
+            if (chosen.has(`${r},${c}`)) {
+              coords.push({ gx: 4 + c * 3, gy, rowIndex: r });
+            }
+          }
+        }
+      } else if (type === 'heart') {
+        // Heart silhouette sampled to 100 buildings
+        const gridN = 15;
+        const candidates = [];
+        for (let r = 0; r < gridN; r++) {
+          for (let c = 0; c < gridN; c++) {
+            // Normalize x in [-1.25, 1.25], y in [-1.15, 1.35] (top is negative y)
+            const x = ((c - 7) / 7) * 1.25;
+            const y = ((7 - r) / 7) * 1.2;
+            const expr = Math.pow(x * x + y * y - 1, 3) - x * x * Math.pow(y, 3);
+            if (expr <= 0.12) {
+              candidates.push({ r, c, score: expr });
+            }
+          }
+        }
+        candidates.sort((a, b) => a.score - b.score || a.r - b.r || a.c - b.c);
+        const chosen = new Set(candidates.slice(0, MAX_BUILDINGS).map(item => `${item.r},${item.c}`));
+
+        for (let r = 0; r < gridN; r++) {
+          const gy = 2 + r * 3;
+          rowMeta.push({ rowNum: r + 1, label: `Row ${r + 1}`, gy });
+          for (let c = 0; c < gridN; c++) {
+            if (chosen.has(`${r},${c}`)) {
+              coords.push({ gx: 4 + c * 3, gy, rowIndex: r });
+            }
+          }
+        }
+      }
+
+      return { coords: coords.slice(0, MAX_BUILDINGS), rowMeta };
+    }
+
+    function applyFormation(type) {
+      state.formation = type;
+      state.armedBuildingId = null;
+      const { coords, rowMeta } = generateFormationLayout(type);
+
+      state.buildings = coords.map((pt, idx) => {
+        const defaultColor = COLOR_PALETTE[pt.rowIndex % COLOR_PALETTE.length].hex;
+        return {
+          id: idx + 1,
+          num: String(idx + 1),
+          name: `Member ${idx + 1}`,
+          gx: pt.gx,
+          gy: pt.gy,
+          color: defaultColor
+        };
+      });
+
+      state.rows = rowMeta.map((rm, idx) => ({
+        id: `row-${Date.now()}-${idx}`,
+        rowNum: String(rm.rowNum),
+        label: rm.label,
+        gy: rm.gy,
+        color: COLOR_PALETTE[idx % COLOR_PALETTE.length].hex
+      }));
+
+      state.selectedBuildingId = state.buildings[0]?.id ?? null;
+      renderAll();
+      centerViewOnHive();
+      showToast(`Applied ${formationSelect.options[formationSelect.selectedIndex].text}`);
+    }
+
+    function centerViewOnHive() {
+      const vw = viewport.clientWidth || window.innerWidth;
+      const vh = viewport.clientHeight || window.innerHeight;
+      if (!state.buildings.length) {
+        state.pan = { x: 60, y: 60 };
+        state.zoom = 1;
+        applyTransform();
+        return;
+      }
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const b of state.buildings) {
+        const x1 = b.gx * SQUARE_PX;
+        const y1 = b.gy * SQUARE_PX;
+        const x2 = x1 + BLDG_PX;
+        const y2 = y1 + BLDG_PX;
+        if (x1 < minX) minX = x1;
+        if (y1 < minY) minY = y1;
+        if (x2 > maxX) maxX = x2;
+        if (y2 > maxY) maxY = y2;
+      }
+
+      const hiveW = maxX - minX + 140;
+      const hiveH = maxY - minY + 140;
+      const fitScale = Math.min(1.15, Math.max(0.35, Math.min((vw - 80) / hiveW, (vh - 120) / hiveH)));
+      state.zoom = Number(fitScale.toFixed(2));
+      state.pan.x = (vw - (maxX - minX) * state.zoom) / 2 - minX * state.zoom + 16;
+      state.pan.y = Math.max(24, (vh - (maxY - minY) * state.zoom) / 2 - minY * state.zoom);
+      applyTransform();
+    }
+
+    function applyTransform() {
+      world.style.transform = `translate3d(${state.pan.x}px, ${state.pan.y}px, 0) scale(${state.zoom})`;
+      zoomLevelLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+    }
+
+    // Add a new building up to 100 (helpful after accidental deletion)
+    function addBuilding() {
+      if (state.buildings.length >= MAX_BUILDINGS) {
+        showToast(`Maximum of ${MAX_BUILDINGS} buildings reached.`);
+        return;
+      }
+
+      // Find an open 3x3 spot near existing buildings
+      const occupied = new Set();
+      for (const b of state.buildings) {
+        for (let dx = 0; dx < 3; dx++) {
+          for (let dy = 0; dy < 3; dy++) {
+            occupied.add(`${b.gx + dx},${b.gy + dy}`);
+          }
+        }
+      }
+
+      const isSpotFree = (gx, gy) => {
+        if (gx < 0 || gy < 0) return false;
+        for (let dx = 0; dx < 3; dx++) {
+          for (let dy = 0; dy < 3; dy++) {
+            if (occupied.has(`${gx + dx},${gy + dy}`)) return false;
+          }
+        }
+        return true;
+      };
+
+      let found = null;
+      const baseGy = state.rows[0]?.gy ?? 2;
+      for (let step = 0; step < 60 && !found; step++) {
+        for (let r = 0; r < 25 && !found; r++) {
+          const gy = baseGy + r * 3;
+          const gx = 2 + step * 3;
+          if (isSpotFree(gx, gy)) {
+            found = { gx, gy };
+          }
+        }
+      }
+
+      if (!found) {
+        found = { gx: 2 + state.buildings.length * 3, gy: 2 };
+      }
+
+      const nextNum = state.buildings.length + 1;
+      const newBldg = {
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        num: String(nextNum),
+        name: `Member ${nextNum}`,
+        gx: found.gx,
+        gy: found.gy,
+        color: COLOR_PALETTE[nextNum % COLOR_PALETTE.length].hex
+      };
+
+      state.buildings.push(newBldg);
+      state.selectedBuildingId = newBldg.id;
+      renderAll();
+      showToast(`Added Building #${newBldg.num}`);
+    }
+
+    function deleteSelectedBuilding() {
+      if (!state.selectedBuildingId) return;
+      const idx = state.buildings.findIndex(b => b.id === state.selectedBuildingId);
+      if (idx === -1) return;
+      const removed = state.buildings[idx];
+      state.buildings.splice(idx, 1);
+      if (state.armedBuildingId === removed.id) {
+        state.armedBuildingId = null;
+      }
+      state.selectedBuildingId = state.buildings[0]?.id ?? null;
+      renderAll();
+      showToast(`Removed ${removed.name}. Use "+ Building" anytime to add back.`);
+    }
+
+    // Add a new row label & number box
+    function addRowBox() {
+      const nextIdx = state.rows.length + 1;
+      const lastGy = state.rows.length ? state.rows[state.rows.length - 1].gy + 3 : 2;
+      state.rows.push({
+        id: `row-${Date.now()}-${nextIdx}`,
+        rowNum: String(nextIdx),
+        label: `Row ${nextIdx}`,
+        gy: lastGy,
+        color: COLOR_PALETTE[(nextIdx - 1) % COLOR_PALETTE.length].hex
+      });
+      renderAll();
+      showToast(`Added Row ${nextIdx} box`);
+    }
+
+    function deleteRowBox(rowId) {
+      const idx = state.rows.findIndex(r => r.id === rowId);
+      if (idx === -1) return;
+      const [removed] = state.rows.splice(idx, 1);
+      renderAll();
+      showToast(`Deleted "${removed.label}" (#${removed.rowNum})`);
+    }
+
+    // Render Row Markers aligned horizontally with each row
+    function renderRows() {
+      rowLayer.innerHTML = '';
+      for (const row of state.rows) {
+        const topPx = row.gy * SQUARE_PX + BLDG_PX / 2;
+        const leftPx = -12; // Positioned to the left of the hive rows
+
+        const badge = document.createElement('div');
+        badge.className = 'row-badge flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/95 border border-slate-600 shadow-lg cursor-grab active:cursor-grabbing';
+        badge.style.left = `${leftPx}px`;
+        badge.style.top = `${topPx}px`;
+        badge.style.borderLeftWidth = '4px';
+        badge.style.borderLeftColor = row.color || '#38bdf8';
+        badge.title = 'Drag into Row Bin to delete, or edit in Inspector';
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'px-1.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[11px] font-extrabold leading-none';
+        numSpan.textContent = row.rowNum;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'text-xs font-bold text-white whitespace-nowrap';
+        nameSpan.textContent = row.label;
+
+        badge.appendChild(numSpan);
+        badge.appendChild(nameSpan);
+
+        // Pointer drag on row badge -> allows dragging into the Row Bin to delete or repositioning vertically
+        badge.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          badge.setPointerCapture(e.pointerId);
+          badge.classList.add('dragging-row');
+
+          const startClientX = e.clientX;
+          const startClientY = e.clientY;
+          const origGy = row.gy;
+          let moved = false;
+
+          const isOverBin = (cx, cy) => {
+            const rect = rowBinZone.getBoundingClientRect();
+            return cx >= rect.left - 12 && cx <= rect.right + 12 && cy >= rect.top - 12 && cy <= rect.bottom + 12;
+          };
+
+          const onMove = (moveEvt) => {
+            const dx = moveEvt.clientX - startClientX;
+            const dy = moveEvt.clientY - startClientY;
+            if (Math.hypot(dx, dy) > 6) moved = true;
+
+            const deltaSquares = Math.round(dy / (SQUARE_PX * state.zoom));
+            row.gy = Math.max(0, origGy + deltaSquares);
+            badge.style.top = `${row.gy * SQUARE_PX + BLDG_PX / 2}px`;
+
+            if (isOverBin(moveEvt.clientX, moveEvt.clientY)) {
+              rowBinZone.classList.add('scale-110', 'bg-red-700', 'border-red-300');
+            } else {
+              rowBinZone.classList.remove('scale-110', 'bg-red-700', 'border-red-300');
+            }
+          };
+
+          const onUp = (upEvt) => {
+            badge.classList.remove('dragging-row');
+            rowBinZone.classList.remove('scale-110', 'bg-red-700', 'border-red-300');
+            badge.removeEventListener('pointermove', onMove);
+            badge.removeEventListener('pointerup', onUp);
+            badge.removeEventListener('pointercancel', onUp);
+
+            if (isOverBin(upEvt.clientX, upEvt.clientY)) {
+              deleteRowBox(row.id);
+            } else if (moved) {
+              renderRowListDrawer();
+            } else {
+              openDrawer();
+            }
+          };
+
+          badge.addEventListener('pointermove', onMove);
+          badge.addEventListener('pointerup', onUp);
+          badge.addEventListener('pointercancel', onUp);
+        });
+
+        rowLayer.appendChild(badge);
+      }
+    }
+
+    // Render all 3x3 square buildings
+    function renderBuildings() {
+      buildingsLayer.innerHTML = '';
+      buildingCountBadge.textContent = `${state.buildings.length} / ${MAX_BUILDINGS}`;
+
+      for (const b of state.buildings) {
+        const isArmed = state.armedBuildingId === b.id;
+        const isSelected = state.selectedBuildingId === b.id;
+
+        const el = document.createElement('div');
+        el.className = 'building-footprint flex flex-col items-center justify-between p-1.5 text-center shadow-md';
+        if (isArmed) el.classList.add('building-armed');
+        if (isSelected) el.classList.add('building-selected');
+
+        el.style.left = `${b.gx * SQUARE_PX}px`;
+        el.style.top = `${b.gy * SQUARE_PX}px`;
+        el.style.backgroundColor = b.color;
+        el.style.border = `2px solid rgba(255, 255, 255, 0.35)`;
+
+        // Top Building Number Pill
+        const numPill = document.createElement('div');
+        numPill.className = 'px-1.5 py-0.5 rounded-md bg-slate-950/80 text-[10px] font-extrabold text-amber-300 leading-tight shadow';
+        numPill.textContent = `#${b.num}`;
+
+        // Center Castle/Keep SVG
+        const castleSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        castleSvg.setAttribute('viewBox', '0 0 24 24');
+        castleSvg.setAttribute('class', 'w-7 h-7 sm:w-8 sm:h-8 text-white drop-shadow');
+        castleSvg.innerHTML = `<path fill="currentColor" d="M4 20h16v-2H4v2zm1-3h14V9.5l-2.5 1.8L12 6.5l-4.5 4.8L5 9.5V17zm3-2v-3l4-3.5 4 3.5v3H8z"/>`;
+
+        // Bottom Name Tag
+        const nameTag = document.createElement('div');
+        nameTag.className = 'w-full px-1 py-0.5 rounded bg-slate-950/85 text-[10px] font-bold text-white truncate leading-tight';
+        nameTag.textContent = b.name;
+
+        el.appendChild(numPill);
+        el.appendChild(castleSvg);
+        el.appendChild(nameTag);
+
+        // Tap / Double-Tap / Armed Drag & Swap Handler
+        let lastTapTime = 0;
+
+        el.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+
+          const now = Date.now();
+          const isDoubleTap = now - lastTapTime < 340;
+          lastTapTime = now;
+
+          // Case 1: Another building is already armed via double-tap -> swap with this building!
+          if (state.armedBuildingId && state.armedBuildingId !== b.id) {
+            const armedBldg = state.buildings.find(item => item.id === state.armedBuildingId);
+            if (armedBldg) {
+              const tempGx = armedBldg.gx;
+              const tempGy = armedBldg.gy;
+              armedBldg.gx = b.gx;
+              armedBldg.gy = b.gy;
+              b.gx = tempGx;
+              b.gy = tempGy;
+
+              state.selectedBuildingId = b.id;
+              state.armedBuildingId = null;
+              renderAll();
+              showToast(`Swapped #${armedBldg.num} with #${b.num}`);
+              return;
+            }
+          }
+
+          // Case 2: Double-tap on this building -> arm Drag & Drop!
+          if (isDoubleTap) {
+            state.armedBuildingId = b.id;
+            state.selectedBuildingId = b.id;
+            renderAll();
+            showToast(`Drag #${b.num} to snap to grid, or tap another building to swap`);
+            return;
+          }
+
+          // Case 3: Single tap when already armed -> allow dragging the armed building
+          if (state.armedBuildingId === b.id) {
+            el.setPointerCapture(e.pointerId);
+            const startClientX = e.clientX;
+            const startClientY = e.clientY;
+            const origGx = b.gx;
+            const origGy = b.gy;
+            let dragged = false;
+
+            const onDragMove = (moveEvt) => {
+              const dx = (moveEvt.clientX - startClientX) / state.zoom;
+              const dy = (moveEvt.clientY - startClientY) / state.zoom;
+              if (Math.hypot(dx, dy) > 4) dragged = true;
+
+              // Snap to map grid squares
+              const snappedGx = Math.max(0, Math.round((origGx * SQUARE_PX + dx) / SQUARE_PX));
+              const snappedGy = Math.max(0, Math.round((origGy * SQUARE_PX + dy) / SQUARE_PX));
+              b.gx = snappedGx;
+              b.gy = snappedGy;
+              el.style.left = `${b.gx * SQUARE_PX}px`;
+              el.style.top = `${b.gy * SQUARE_PX}px`;
+
+              // Highlight any building underneath as swap target
+              document.querySelectorAll('.building-swap-target').forEach(node => node.classList.remove('building-swap-target'));
+              const targetBldg = state.buildings.find(
+                other => other.id !== b.id && Math.abs(other.gx - b.gx) < 3 && Math.abs(other.gy - b.gy) < 3
+              );
+              if (targetBldg) {
+                const idx = state.buildings.indexOf(targetBldg);
+                const targetEl = buildingsLayer.children[idx];
+                if (targetEl) targetEl.classList.add('building-swap-target');
+              }
+            };
+
+            const onDragEnd = () => {
+              el.removeEventListener('pointermove', onDragMove);
+              el.removeEventListener('pointerup', onDragEnd);
+              el.removeEventListener('pointercancel', onDragEnd);
+
+              // Check if dropped overlapping another building -> swap them cleanly
+              const overlapBldg = state.buildings.find(
+                other => other.id !== b.id && Math.abs(other.gx - b.gx) < 3 && Math.abs(other.gy - b.gy) < 3
+              );
+              if (overlapBldg && dragged) {
+                const targetGx = overlapBldg.gx;
+                const targetGy = overlapBldg.gy;
+                overlapBldg.gx = origGx;
+                overlapBldg.gy = origGy;
+                b.gx = targetGx;
+                b.gy = targetGy;
+                state.armedBuildingId = null;
+                renderAll();
+                showToast(`Swapped #${b.num} & #${overlapBldg.num}`);
+                return;
+              }
+
+              if (dragged) {
+                state.armedBuildingId = null;
+                renderAll();
+                showToast(`Moved #${b.num} to grid (${b.gx}, ${b.gy})`);
+              }
+            };
+
+            el.addEventListener('pointermove', onDragMove);
+            el.addEventListener('pointerup', onDragEnd);
+            el.addEventListener('pointercancel', onDragEnd);
+            return;
+          }
+
+          // Case 4: Standard single tap -> select building & sync inspector
+          state.selectedBuildingId = b.id;
+          renderBuildings();
+          syncInspector();
+        });
+
+        buildingsLayer.appendChild(el);
+      }
+
+      // Update Armed Banner & Status Hint
+      if (state.armedBuildingId) {
+        const armed = state.buildings.find(item => item.id === state.armedBuildingId);
+        armedBanner.classList.remove('hidden');
+        armedBannerText.textContent = `#${armed?.num || ''} (${armed?.name || ''}) Armed: Drag to snap on grid or tap another building to swap!`;
+        statusHint.textContent = `Armed #${armed?.num}: Drag on grid or tap another building to swap`;
+      } else {
+        armedBanner.classList.add('hidden');
+        statusHint.textContent = 'Pan freely • Double-tap building to drag & swap • Tap to edit';
+      }
+    }
+
+    // Sync Inspector Panel with selected building and rows
+    function syncInspector() {
+      const b = state.buildings.find(item => item.id === state.selectedBuildingId);
+      if (!b) {
+        selectedBuildingTag.textContent = 'None';
+        noBuildingSelectedMsg.classList.remove('hidden');
+        buildingEditorForm.classList.add('hidden');
+      } else {
+        selectedBuildingTag.textContent = `#${b.num} • ${b.name}`;
+        noBuildingSelectedMsg.classList.add('hidden');
+        buildingEditorForm.classList.remove('hidden');
+        bldgNumberInput.value = b.num;
+        bldgNameInput.value = b.name;
+
+        bldgColorSwatches.innerHTML = '';
+        for (const sw of COLOR_PALETTE) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = sw.name;
+          btn.className = `w-7 h-7 rounded-full border-2 transition ${b.color.toLowerCase() === sw.hex.toLowerCase() ? 'border-white scale-110 shadow-md' : 'border-transparent opacity-80 hover:opacity-100'}`;
+          btn.style.backgroundColor = sw.hex;
+          btn.addEventListener('click', () => {
+            b.color = sw.hex;
+            renderBuildings();
+            syncInspector();
+          });
+          bldgColorSwatches.appendChild(btn);
+        }
+      }
+
+      // Row Painter Dropdown
+      const prevRowGy = colorRowSelect.value;
+      colorRowSelect.innerHTML = '';
+      state.rows.forEach((r, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(r.gy);
+        opt.textContent = `#${r.rowNum} — ${r.label} (Y:${r.gy})`;
+        colorRowSelect.appendChild(opt);
+      });
+      if (prevRowGy && [...colorRowSelect.options].some(o => o.value === prevRowGy)) {
+        colorRowSelect.value = prevRowGy;
+      }
+
+      renderRowListDrawer();
+    }
+
+    function renderRowListDrawer() {
+      rowListContainer.innerHTML = '';
+      if (!state.rows.length) {
+        rowListContainer.innerHTML = `<p class="text-xs text-slate-400 italic">No row boxes yet. Click "+ Add Row" to create one.</p>`;
+        return;
+      }
+
+      state.rows.forEach((r) => {
+        const card = document.createElement('div');
+        card.className = 'flex items-center gap-1.5 p-2 rounded-xl bg-slate-950 border border-slate-800';
+
+        const numInp = document.createElement('input');
+        numInp.type = 'text';
+        numInp.value = r.rowNum;
+        numInp.maxLength = 4;
+        numInp.title = 'Row Number';
+        numInp.className = 'w-11 px-1.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-extrabold text-amber-300 text-center focus:outline-none focus:border-amber-400';
+        numInp.addEventListener('input', () => {
+          r.rowNum = numInp.value || '?';
+          renderRows();
+        });
+
+        const lblInp = document.createElement('input');
+        lblInp.type = 'text';
+        lblInp.value = r.label;
+        lblInp.maxLength = 18;
+        lblInp.title = 'Row Name';
+        lblInp.className = 'flex-1 min-w-0 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:border-sky-400';
+        lblInp.addEventListener('input', () => {
+          r.label = lblInp.value;
+          renderRows();
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.title = 'Delete Row Box';
+        delBtn.className = 'w-7 h-7 rounded-lg bg-red-950/70 hover:bg-red-800 text-red-300 text-xs font-bold flex items-center justify-center shrink-0';
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', () => deleteRowBox(r.id));
+
+        card.appendChild(numInp);
+        card.appendChild(lblInp);
+        card.appendChild(delBtn);
+        rowListContainer.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderRows();
+      renderBuildings();
+      syncInspector();
+    }
+
+    // Free Panning & Pinch/Wheel Zoom on Viewport
+    let isPanning = false;
+    let panStart = { x: 0, y: 0 };
+    let panOrigin = { x: 0, y: 0 };
+    const activePointers = new Map();
+    let initialPinchDist = null;
+    let initialPinchZoom = 1;
+
+    viewport.addEventListener('pointerdown', (e) => {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        isPanning = false;
+        const pts = [...activePointers.values()];
+        initialPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        initialPinchZoom = state.zoom;
+        return;
+      }
+
+      // Tapping empty map space clears armed state
+      if (state.armedBuildingId) {
+        state.armedBuildingId = null;
+        renderBuildings();
+      }
+
+      isPanning = true;
+      panStart = { x: e.clientX, y: e.clientY };
+      panOrigin = { x: state.pan.x, y: state.pan.y };
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2 && initialPinchDist) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const nextZoom = Math.min(2.4, Math.max(0.3, initialPinchZoom * (dist / initialPinchDist)));
+        state.zoom = Number(nextZoom.toFixed(2));
+        applyTransform();
+        return;
+      }
+
+      if (isPanning) {
+        state.pan.x = panOrigin.x + (e.clientX - panStart.x);
+        state.pan.y = panOrigin.y + (e.clientY - panStart.y);
+        applyTransform();
+      }
+    });
+
+    const releasePointer = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) {
+        initialPinchDist = null;
+      }
+      if (activePointers.size === 0) {
+        isPanning = false;
+      }
+    };
+
+    viewport.addEventListener('pointerup', releasePointer);
+    viewport.addEventListener('pointercancel', releasePointer);
+
+    // Mouse Wheel Zoom anchored toward cursor
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const prevZoom = state.zoom;
+      const nextZoom = Math.min(2.4, Math.max(0.3, Number((prevZoom * factor).toFixed(2))));
+      if (nextZoom === prevZoom) return;
+
+      state.pan.x = mx - ((mx - state.pan.x) / prevZoom) * nextZoom;
+      state.pan.y = my - ((my - state.pan.y) / prevZoom) * nextZoom;
+      state.zoom = nextZoom;
+      applyTransform();
+    }, { passive: false });
+
+    // Zoom & View Buttons
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      state.zoom = Math.min(2.4, Number((state.zoom + 0.15).toFixed(2)));
+      applyTransform();
+    });
+
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      state.zoom = Math.max(0.3, Number((state.zoom - 0.15).toFixed(2)));
+      applyTransform();
+    });
+
+    document.getElementById('resetViewBtn').addEventListener('click', () => {
+      centerViewOnHive();
+    });
+
+    // Drawer Controls
+    function openDrawer() {
+      state.drawerOpen = true;
+      sideDrawer.classList.remove('translate-x-full');
+      syncInspector();
+    }
+
+    function closeDrawer() {
+      state.drawerOpen = false;
+      sideDrawer.classList.add('translate-x-full');
+    }
+
+    document.getElementById('togglePanelBtn').addEventListener('click', () => {
+      if (state.drawerOpen) closeDrawer();
+      else openDrawer();
+    });
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+
+    // Building Form Listeners
+    bldgNumberInput.addEventListener('input', () => {
+      const b = state.buildings.find(item => item.id === state.selectedBuildingId);
+      if (!b) return;
+      b.num = bldgNumberInput.value;
+      renderBuildings();
+    });
+
+    bldgNameInput.addEventListener('input', () => {
+      const b = state.buildings.find(item => item.id === state.selectedBuildingId);
+      if (!b) return;
+      b.name = bldgNameInput.value;
+      renderBuildings();
+    });
+
+    document.getElementById('armSelectedBtn').addEventListener('click', () => {
+      if (!state.selectedBuildingId) return;
+      state.armedBuildingId = state.selectedBuildingId;
+      closeDrawer();
+      renderBuildings();
+      showToast('Building armed: drag on grid or tap another building to swap!');
+    });
+
+    document.getElementById('deleteBuildingBtn').addEventListener('click', deleteSelectedBuilding);
+    document.getElementById('addBuildingBtn').addEventListener('click', addBuilding);
+    document.getElementById('addRowBtn').addEventListener('click', addRowBox);
+    document.getElementById('drawerAddRowBtn').addEventListener('click', addRowBox);
+
+    // Paint Row Color
+    document.getElementById('applyRowColorBtn').addEventListener('click', () => {
+      const targetGy = Number(colorRowSelect.value);
+      const chosenColor = rowColorPicker.value;
+      const rowObj = state.rows.find(r => r.gy === targetGy);
+      if (rowObj) rowObj.color = chosenColor;
+
+      let count = 0;
+      for (const b of state.buildings) {
+        if (Math.abs(b.gy - targetGy) <= 1) {
+          b.color = chosenColor;
+          count++;
+        }
+      }
+      renderAll();
+      showToast(`Colored ${count} buildings in row Y:${targetGy}`);
+    });
+
+    // Formation Dropdown & Reset
+    formationSelect.addEventListener('change', (e) => {
+      applyFormation(e.target.value);
+    });
+
+    document.getElementById('reapplyFormationBtn').addEventListener('click', () => {
+      applyFormation(state.formation);
+    });
+
+    // Handle Window Resize
+    window.addEventListener('resize', () => {
+      applyTransform();
+    });
+
+    // Initialize Default 10x10 Hive
+    applyFormation('10x10');
+  </script>
+</body>
+</html>
+
+```
